@@ -573,7 +573,6 @@ def train(gpu, opt, output_dir, noises_init):
     train_dataset, _ = get_dataset(opt.dataroot, opt.npoints, opt.category)
     dataloader, _, train_sampler, _ = get_dataloader(opt, train_dataset, None)
 
-
     '''
     create networks
     '''
@@ -727,12 +726,6 @@ def train(gpu, opt, output_dir, noises_init):
             model.train()
 
 
-
-
-
-
-
-
         if (epoch + 1) % opt.saveIter == 0:
 
             if should_diag:
@@ -762,6 +755,7 @@ def main():
         opt.beta_end = 0.008
         opt.schedule_type = 'warm0.1'
 
+    print(__file__)
     exp_id = os.path.splitext(os.path.basename(__file__))[0]
     dir_id = os.path.dirname(__file__)
     output_dir = get_output_dir(dir_id, exp_id)
