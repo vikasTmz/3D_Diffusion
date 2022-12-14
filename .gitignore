@@ -10,6 +10,6 @@ eval_model
 eval_data
 
 ckpt/*
-datasets/*
+#datasets/*
 output/*
 ShapeNetCore.v2.PC15k/*
