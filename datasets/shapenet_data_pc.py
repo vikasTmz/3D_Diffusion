@@ -82,7 +82,7 @@ class Uniform15KPC(Dataset):
 
                 except:
                     continue
-
+                # EDIT: removed assert statement for new dataset
                 assert point_cloud.shape[0] == 15000
                 self.all_points.append(point_cloud[np.newaxis, ...])
                 self.cate_idx_lst.append(cate_idx)
