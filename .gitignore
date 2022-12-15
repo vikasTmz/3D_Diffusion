@@ -2,7 +2,7 @@
 data
 output
 __pycache__
-*.png
+#*.png
 *.net
 #*.npy
 *.npz
