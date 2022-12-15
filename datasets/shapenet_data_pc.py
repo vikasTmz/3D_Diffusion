@@ -79,7 +79,6 @@ class Uniform15KPC(Dataset):
                 obj_fname = os.path.join(root_dir, subd, mid + ".npy")
                 try:
                     point_cloud = np.load(obj_fname)  # (15k, 3)
-
                 except:
                     continue
                 # EDIT: removed assert statement for new dataset
