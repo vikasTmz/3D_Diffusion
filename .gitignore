@@ -13,3 +13,4 @@ ckpt/*
 #datasets/*
 output/*
 ShapeNetCore.v2.PC15k/*
+results/*
