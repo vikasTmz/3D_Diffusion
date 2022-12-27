@@ -539,6 +539,7 @@ def main(opt):
         opt.beta_end = 0.008
         opt.schedule_type = 'warm0.1'
 
+    opt.npoints = int(opt.npoints)
     print("__file__ = ",__file__)
     exp_id = os.path.splitext(os.path.basename(__file__))[0]
     dir_id = os.path.dirname(__file__)
