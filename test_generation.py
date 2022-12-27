@@ -74,22 +74,23 @@ def open3d_visualize_pcd(gen, filename):
     vis.destroy_window()
 
 
-def matplot_visualize_pcd(gen, t):
+def matplot_visualize_pcd(gen, t, idx):
 
     objs = gen.numpy()
     batch_index = 0 #np.random.randint(0,objs.shape[0])
-    for batch_index in range(0,objs.shape[0],10):
-        obj = objs[batch_index]
+    # for batch_index in range(0,objs.shape[0],10):
+    obj = objs[batch_index]
 
-        fig = plt.figure(figsize=(8, 8))
-        ax = fig.add_subplot(111, projection='3d')
+    fig = plt.figure(figsize=(8, 8))
+    ax = fig.add_subplot(111, projection='3d')
 
-        colors = [i/255 for i in range(obj.shape[0])]
+    colors = [i/255 for i in range(obj.shape[0])]
 
-        ax.scatter(obj[:,0],obj[:,1],obj[:,2], c=colors)
-        plt.savefig('output/b%d_%d.jpg'%(batch_index, t))
-        plt.clf()
-        plt.close()
+    ax.view_init(t%360-45,0,90)
+    ax.scatter(obj[:,0],obj[:,1],obj[:,2], c=colors)
+    plt.savefig('output/id-%d_%d.jpg'%(batch_index, t))
+    plt.clf()
+    plt.close()
 
 
 class GaussianDiffusion:
@@ -244,7 +245,7 @@ class GaussianDiffusion:
         return (sample, pred_xstart) if return_pred_xstart else sample
 
 
-    def p_sample_loop(self, denoise_fn, shape, device, mean, std,
+    def p_sample_loop(self, denoise_fn, shape, device, mean, std, idx,
                       noise_fn=torch.randn, constrain_fn=lambda x, t:x,
                       clip_denoised=True, max_timestep=None, keep_running=False):
         """
@@ -258,6 +259,7 @@ class GaussianDiffusion:
             final_time = max_timestep
 
         assert isinstance(shape, (tuple, list))
+        print("shape = ",shape)
         img_t = noise_fn(size=shape, dtype=torch.float, device=device)
         time_steps = [i for i in range(0, final_time if not keep_running else len(self.betas))]
         time_steps.reverse()
@@ -267,13 +269,12 @@ class GaussianDiffusion:
             img_t = self.p_sample(denoise_fn=denoise_fn, data=img_t,t=t_, noise_fn=noise_fn,
                                   clip_denoised=clip_denoised, return_pred_xstart=False).detach()
 
-            print("Sampling iteration %d/%d"%(t,len(time_steps)))
-
-            if t % 10 == 0:
+            if t % 10 == 0 and t < 200:
+                print("Sampling iteration %d/%d"%(t,len(time_steps)))
                 gen = img_t.cpu()
                 gen = gen.transpose(1,2).contiguous()
                 gen = gen * std + mean
-                matplot_visualize_pcd(gen, t)
+                matplot_visualize_pcd(gen, t, idx)
 
         # EDIT: commented out to test intermediate denoising
         # assert img_t.shape == shape
@@ -365,10 +366,10 @@ class Model(nn.Module):
         assert losses.shape == t.shape == torch.Size([B])
         return losses
 
-    def gen_samples(self, shape, device, mean, std, noise_fn=torch.randn, constrain_fn=lambda x, t:x,
+    def gen_samples(self, shape, device, mean, std, i, noise_fn=torch.randn, constrain_fn=lambda x, t:x,
                     clip_denoised=False, max_timestep=None,
                     keep_running=False):
-        return self.diffusion.p_sample_loop(self._denoise, shape, device, mean, std, noise_fn=noise_fn,
+        return self.diffusion.p_sample_loop(self._denoise, shape, device, mean, std, i, noise_fn=noise_fn,
                                             constrain_fn=constrain_fn,
                                             clip_denoised=clip_denoised, max_timestep=max_timestep,
                                             keep_running=keep_running)
@@ -507,9 +508,8 @@ def generate(model, opt):
             m, s = data['mean'].float(), data['std'].float()
 
             gen = model.gen_samples(x.shape,
-                                       'cuda', m, s, clip_denoised=False).detach().cpu()
+                                       'cuda', m, s, i, clip_denoised=False).detach().cpu()
 
-            print("1. gen.shape, x.shape = ", gen.shape, x.shape)
 
             gen = gen.transpose(1,2).contiguous()
             x = x.transpose(1,2).contiguous()
@@ -519,11 +519,8 @@ def generate(model, opt):
             samples.append(gen)
             ref.append(x)
 
-            print("2. gen.shape, x.shape = ", gen.shape, x.shape)
-
             # visualize_pointcloud_batch(os.path.join(str(Path(opt.eval_path).parent), 'x.png'), gen[:64], None,
             #                            None, None)
-
             break
 
         samples = torch.cat(samples, dim=0)
