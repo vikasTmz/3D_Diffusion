@@ -29,7 +29,10 @@ synsetid_to_cate = {
     '04256520': 'sofa', '04330267': 'stove', '04530566': 'vessel',
     '04554684': 'washer', '02992529': 'cellphone',
     '02843684': 'birdhouse', '02871439': 'bookshelf',
-    'genus0': 'genus0'
+    'genus0': 'genus0',
+    'airplane_tail': 'airplane_tail',
+    'airplane_cockpit': 'airplane_tail',
+    'airplane_leftwing': 'airplane_leftwing'
     # '02858304': 'boat', no boat in our dataset, merged into vessels
     # '02834778': 'bicycle', not in our taxonomy
 }

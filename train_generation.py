@@ -750,7 +750,7 @@ def train(gpu, opt, output_dir, noises_init):
 
 def main():
     opt = parse_args()
-    if opt.category == 'airplane':
+    if opt.category in ['airplane','airplane_tail','airplane_cockpit','airplane_leftwing']:
         opt.beta_start = 1e-5
         opt.beta_end = 0.008
         opt.schedule_type = 'warm0.1'

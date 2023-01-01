@@ -534,7 +534,7 @@ def generate(model, opt):
 
 def main(opt):
 
-    if opt.category == 'airplane':
+    if opt.category in ['airplane','airplane_tail','airplane_cockpit','airplane_leftwing']:
         opt.beta_start = 1e-5
         opt.beta_end = 0.008
         opt.schedule_type = 'warm0.1'
