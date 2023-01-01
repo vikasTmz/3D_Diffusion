@@ -832,8 +832,8 @@ def parse_args():
 
     '''eval'''
     parser.add_argument('--saveIter', default=1000, help='unit: epoch')
-    parser.add_argument('--diagIter', default=50, help='unit: epoch')
-    parser.add_argument('--vizIter', default=50, help='unit: epoch')
+    parser.add_argument('--diagIter', default=1000, help='unit: epoch')
+    parser.add_argument('--vizIter', default=200, help='unit: epoch')
     parser.add_argument('--print_freq', default=50, help='unit: iter')
 
     parser.add_argument('--manualSeed', default=42, type=int, help='random seed')
