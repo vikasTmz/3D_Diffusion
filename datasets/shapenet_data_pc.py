@@ -85,7 +85,15 @@ class Uniform15KPC(Dataset):
                 except:
                     continue
                 # EDIT: removed assert statement for new dataset
+                if point_cloud.shape[0] < 15000:
+                    repeat = int(15000 / point_cloud.shape[0]) + 1
+                    point_cloud = np.repeat(point_cloud, repeat, axis=0)
+                    rng = np.random.default_rng()
+                    rng.shuffle(point_cloud)
+                    point_cloud = point_cloud[:15000]
+
                 assert point_cloud.shape[0] == 15000
+
                 self.all_points.append(point_cloud[np.newaxis, ...])
                 self.cate_idx_lst.append(cate_idx)
                 self.all_cate_mids.append((subd, mid))
