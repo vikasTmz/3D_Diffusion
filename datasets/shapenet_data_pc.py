@@ -32,7 +32,9 @@ synsetid_to_cate = {
     'genus0': 'genus0',
     'airplane_tail': 'airplane_tail',
     'airplane_cockpit': 'airplane_cockpit',
-    'airplane_leftwing': 'airplane_leftwing'
+    'airplane_leftwing': 'airplane_leftwing',
+    'nurb_surface_cp': 'nurb_surface_cp',
+    'nurb_surface_verts': 'nurb_surface_verts'
     # '02858304': 'boat', no boat in our dataset, merged into vessels
     # '02834778': 'bicycle', not in our taxonomy
 }
