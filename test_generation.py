@@ -92,11 +92,6 @@ def matplot_visualize_pcd(gen, t, idx):
     plt.clf()
     plt.close()
 
-    if t == 0:
-        f = open("results/overfit_airplane/t_0.obj",'w')
-        for v in obj:
-            f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
-        f.close()
 
 class GaussianDiffusion:
     def __init__(self,betas, loss_type, model_mean_type, model_var_type):
@@ -521,6 +516,18 @@ def generate(model, opt):
 
             gen = gen * s + m
             x = x * s + m
+            
+            f = open("results/overfit_airplane/gen_t_0.obj",'w')
+            for v in gen.numpy():
+                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+            f.close()
+
+            f = open("results/overfit_airplane/gt_t_0.obj",'w')
+            for v in x.numpy():
+                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+            f.close()
+
+
             samples.append(gen)
             ref.append(x)
 
