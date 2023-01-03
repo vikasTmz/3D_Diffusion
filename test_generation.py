@@ -517,7 +517,7 @@ def generate(model, opt):
             gen = gen * s + m
             x = x * s + m
             
-            f = open("results/overfit_airplane/gen_t_0.obj",'w')
+            f = open("results/overfit_airplane_tail/gen_t_0.obj",'w')
             for v in gen.numpy()[0]:
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()
