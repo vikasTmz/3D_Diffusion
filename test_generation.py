@@ -269,12 +269,12 @@ class GaussianDiffusion:
             img_t = self.p_sample(denoise_fn=denoise_fn, data=img_t,t=t_, noise_fn=noise_fn,
                                   clip_denoised=clip_denoised, return_pred_xstart=False).detach()
 
-            if t % 10 == 0 and t < 200:
-                print("Sampling iteration %d/%d"%(t,len(time_steps)))
-                gen = img_t.cpu()
-                gen = gen.transpose(1,2).contiguous()
-                gen = gen * std + mean
-                matplot_visualize_pcd(gen, t, idx)
+            # if t % 10 == 0 and t < 200:
+            #     print("Sampling iteration %d/%d"%(t,len(time_steps)))
+            #     gen = img_t.cpu()
+            #     gen = gen.transpose(1,2).contiguous()
+            #     gen = gen * std + mean
+            #     matplot_visualize_pcd(gen, t, idx)
 
         # EDIT: commented out to test intermediate denoising
         # assert img_t.shape == shape
@@ -518,6 +518,7 @@ def generate(model, opt):
             x = x * s + m
             
             f = open("results/overfit_airplane/gen_t_0.obj",'w')
+            print(gen.size(),gen.numpy().shape)
             for v in gen.numpy():
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()
