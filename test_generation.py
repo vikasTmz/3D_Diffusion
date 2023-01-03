@@ -88,12 +88,12 @@ def matplot_visualize_pcd(gen, t, idx):
 
     ax.view_init(t%360-45,0,90)
     ax.scatter(obj[:,0],obj[:,1],obj[:,2], c=colors)
-    plt.savefig('results/overfit_airplane_tail/id-%d_%d.jpg'%(batch_index, t))
+    plt.savefig('results/overfit_airplane/id-%d_%d.jpg'%(batch_index, t))
     plt.clf()
     plt.close()
 
     if t == 0:
-        f = open("results/overfit_airplane_tail/t_0.obj",'w')
+        f = open("results/overfit_airplane/t_0.obj",'w')
         for v in obj:
             f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
         f.close()
