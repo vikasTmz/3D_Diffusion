@@ -518,13 +518,12 @@ def generate(model, opt):
             x = x * s + m
             
             f = open("results/overfit_airplane/gen_t_0.obj",'w')
-            print(gen.size(),gen.numpy().shape)
-            for v in gen.numpy():
+            for v in gen.numpy()[0]:
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()
 
             f = open("results/overfit_airplane/gt_t_0.obj",'w')
-            for v in x.numpy():
+            for v in x.numpy()[0]:
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()
 
