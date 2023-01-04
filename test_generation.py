@@ -87,8 +87,8 @@ def matplot_visualize_pcd(gen, t, idx):
     colors = [i/255 for i in range(obj.shape[0])]
 
     ax.view_init(t%360-45,0,90)
-    ax.scatter(obj[:,0],obj[:,1],obj[:,2], c=colors)
-    plt.savefig('results/overfit_airplane/id-%d_%d.jpg'%(batch_index, t))
+    ax.scatter(obj[:,0],obj[:,2],obj[:,1], c=colors)
+    plt.savefig('results/overfit_chair/id-%d_%d.jpg'%(batch_index, t))
     plt.clf()
     plt.close()
 
@@ -269,12 +269,12 @@ class GaussianDiffusion:
             img_t = self.p_sample(denoise_fn=denoise_fn, data=img_t,t=t_, noise_fn=noise_fn,
                                   clip_denoised=clip_denoised, return_pred_xstart=False).detach()
 
-            # if t % 10 == 0 and t < 200:
-            #     print("Sampling iteration %d/%d"%(t,len(time_steps)))
-            #     gen = img_t.cpu()
-            #     gen = gen.transpose(1,2).contiguous()
-            #     gen = gen * std + mean
-            #     matplot_visualize_pcd(gen, t, idx)
+            if t % 10 == 0 and t < 100:
+                print("Sampling iteration %d/%d"%(t,len(time_steps)))
+                gen = img_t.cpu()
+                gen = gen.transpose(1,2).contiguous()
+                gen = gen * std + mean
+                matplot_visualize_pcd(gen, t, idx)
 
         # EDIT: commented out to test intermediate denoising
         # assert img_t.shape == shape
@@ -519,12 +519,12 @@ def generate(model, opt):
             
             f = open("results/overfit_chair/gen_t_0.obj",'w')
             for v in gen.numpy()[0]:
-                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+                f.write("v %f %f %f\n"%(v[0],v[2],v[1]))
             f.close()
 
             f = open("results/overfit_chair/gt_t_0.obj",'w')
             for v in x.numpy()[0]:
-                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+                f.write("v %f %f %f\n"%(v[0],v[2],v[1]))
             f.close()
 
 
