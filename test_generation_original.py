@@ -467,21 +467,23 @@ def generate(model, opt):
             gen = gen * s + m
             x = x * s + m
 
-            f = open("results/overfit_chair/gen_t_0.obj",'w')
-            for v in gen.numpy()[0]:
-                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
-            f.close()
+            for i in range(0,gen.size(0),13):
+                f = open("results/chairs/gen_%d.obj"%(i),'w')
+                for v in gen.numpy()[i]:
+                    f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+                f.close()
 
-            f = open("results/overfit_chair/gt_t_0.obj",'w')
-            for v in x.numpy()[0]:
-                f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
-            f.close()
+                f = open("results/chairs/gt_%d.obj"%(i),'w')
+                for v in x.numpy()[i]:
+                    f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
+                f.close()
 
             samples.append(gen)
             ref.append(x)
 
             visualize_pointcloud_batch(os.path.join(str(Path(opt.eval_path).parent), 'x.png'), gen[:64], None,
                                        None, None)
+            break
 
         samples = torch.cat(samples, dim=0)
         ref = torch.cat(ref, dim=0)
