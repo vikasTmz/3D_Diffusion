@@ -467,13 +467,13 @@ def generate(model, opt):
             gen = gen * s + m
             x = x * s + m
 
-            for i in range(0,gen.size(0),13):
-                f = open("results/chairs/gen_%d.obj"%(i),'w')
+            for i in range(0,gen.size(0),1):
+                f = open("results/chairs/gen_%d_%d.obj"%(i,j),'w')
                 for v in gen.numpy()[i]:
                     f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
                 f.close()
 
-                f = open("results/chairs/gt_%d.obj"%(i),'w')
+                f = open("results/chairs/gt_%d_%d.obj"%(i,j),'w')
                 for v in x.numpy()[i]:
                     f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
                 f.close()
