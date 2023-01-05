@@ -514,15 +514,15 @@ def generate(model, opt):
             gen = gen.transpose(1,2).contiguous()
             x = x.transpose(1,2).contiguous()
 
-            gen = gen * s + m
-            x = x * s + m
+            # gen = gen * s + m
+            # x = x * s + m
             
-            f = open("results/overfit_chair/gen_t_0.obj",'w')
+            f = open("results/overfit_chair/gen_no_norm.obj",'w')
             for v in gen.numpy()[0]:
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()
 
-            f = open("results/overfit_chair/gt_t_0.obj",'w')
+            f = open("results/overfit_chair/gt_no_norm.obj",'w')
             for v in x.numpy()[0]:
                 f.write("v %f %f %f\n"%(v[0],v[1],v[2]))
             f.close()

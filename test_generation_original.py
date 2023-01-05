@@ -450,7 +450,7 @@ def generate(model, opt):
 
         samples = []
         ref = []
-
+        j = 0
         for i, data in tqdm(enumerate(test_dataloader), total=len(test_dataloader), desc='Generating Samples'):
 
             x = data['test_points'].transpose(1,2)
@@ -483,8 +483,7 @@ def generate(model, opt):
 
             visualize_pointcloud_batch(os.path.join(str(Path(opt.eval_path).parent), 'x.png'), gen[:64], None,
                                        None, None)
-            break
-
+            j += 1
         samples = torch.cat(samples, dim=0)
         ref = torch.cat(ref, dim=0)
 
