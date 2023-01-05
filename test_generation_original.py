@@ -456,7 +456,8 @@ def generate(model, opt):
             x = data['test_points'].transpose(1,2)
             m, s = data['mean'].float(), data['std'].float()
 
-            gen = model.gen_samples(x.shape,
+            new_x_chain = torch.randn(25, *x.shape[1:], device=x.device)
+            gen = model.gen_samples(new_x_chain.shape,
                                        'cuda', clip_denoised=False).detach().cpu()
 
             gen = gen.transpose(1,2).contiguous()
